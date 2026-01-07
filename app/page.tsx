@@ -1,66 +1,48 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { getSession } from '@/lib/auth';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
+export default async function LandingPage() {
+  const session = await getSession();
+  if (session) {
+    redirect('/dashboard');
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ padding: '4rem 2rem', textAlign: 'center', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+      <div className="animate-fade-in" style={{ maxWidth: '800px' }}>
+        <h1 style={{ fontSize: '5rem', lineHeight: 1.1, marginBottom: '2rem' }}>
+          Your <span style={{ color: 'var(--primary)' }}>AI-Powered</span> <br /> Career Companion.
+        </h1>
+        <p style={{ fontSize: '1.5rem', color: 'var(--accent)', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem' }}>
+          Stop cold applying. Get interviewed by AI, build a premium profile, and find matched jobs with customized cover letters in minutes.
+        </p>
+        <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
+          <Link href="/signup" className="btn-primary" style={{ fontSize: '1.2rem', padding: '1rem 2.5rem' }}>
+            Get Started Free
+          </Link>
+          <Link href="/login" className="btn-primary" style={{ fontSize: '1.2rem', padding: '1rem 2.5rem', background: 'var(--glass)', border: '1px solid var(--glass-border)' }}>
+            Sign In
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div className="glass-card animate-fade-in" style={{ marginTop: '5rem', width: '100%', maxWidth: '1000px', borderStyle: 'dashed' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+          <div>
+            <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>01. Interview</h3>
+            <p>Our AI learns about your unique skills and aspirations through a personalized 10-minute chat.</p>
+          </div>
+          <div>
+            <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>02. Search</h3>
+            <p>We use grounded search to find real, active job openings that actually match your profile.</p>
+          </div>
+          <div>
+            <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>03. Apply</h3>
+            <p>Generate high-converting, customized cover letters for every application with one click.</p>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
